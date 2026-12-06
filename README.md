@@ -9,12 +9,7 @@
 
 | Pack | Version | Summary | Keys (env names) | Checks |
 |---|---|---|---|---|
-| [beam-deflection](beam-deflection/) | 1.0.0 | check a simply supported beam: max bending moment, stress and deflection against span/360 | - | L2 test-verified · 2/2 via python-stdlib · reliability 10/10 |
-| [bill-of-materials-costing](bill-of-materials-costing/) | 1.0.0 | roll up a multi-level bill of materials into total quantities and cost per top-level assembly | - | L2 test-verified · 1/1 via python-stdlib · reliability 10/10 |
-| [ohms-law-and-wire-sizing](ohms-law-and-wire-sizing/) | 1.0.0 | compute current, power and copper-wire voltage drop for a DC run and pick the smallest wire under a drop limit | - | L2 test-verified · 1/1 via python-stdlib · reliability 10/10 |
-| [pid-step-response](pid-step-response/) | 1.0.0 | simulate a PID controller on a first-order process and report overshoot, settling time and steady-state error | - | L2 test-verified · 2/2 via python-stdlib · reliability 10/10 |
-| [tolerance-stack-up](tolerance-stack-up/) | 1.0.0 | analyse a linear tolerance stack with worst-case and RSS methods and check it against a gap requirement | - | L2 test-verified · 1/1 via python-stdlib · reliability 10/10 |
-| [unit-converter](unit-converter/) | 1.0.0 | convert engineering quantities between SI and imperial units (length, mass, force, pressure, power, energy, temperature) | - | L2 test-verified · 4/4 via python-stdlib · reliability 10/10 |
+| [engineering-toolkit](engineering-toolkit/) | 1.0.0 | 6 small engineering tools in one pack, each with its own spec, fixture and check: beam-deflection, bill-of-materials-costing, ohms-law-and-wire-sizing, pid-step-response, tolerance-stack-up, unit-converter. | - | L1 executed · 11/11 via local · reliability 1/1 |
 
 Keys this space uses (names only; values stay in each user's vault): none
 

@@ -1,0 +1,14 @@
+checks:
+  - {"name": "beam-deflection.udl", "run": "cd tools/beam-deflection && { python3 code/beam.py --span 4 --udl 5 --E 200e9 --I 8.0e-6 --S 1.0e-4 ; }", "expect_regex": "M_max 10\\.00 kNm stress 100\\.0 MPa deflection 10\\.42 mm allowable 11\\.11 mm OK"}
+  - {"name": "beam-deflection.point-fails", "run": "cd tools/beam-deflection && { python3 code/beam.py --span 4 --point 20 --E 200e9 --I 8.0e-6 --S 1.0e-4 ; }", "expect_regex": "M_max 20\\.00 kNm[\\s\\S]*deflection 16\\.67 mm[\\s\\S]*FAILS"}
+  - {"name": "bill-of-materials-costing.bom-fixture", "run": "cd tools/bill-of-materials-costing && { python3 code/bom.py outcome/fixtures/bom.csv outcome/fixtures/costs.csv Table --units 2 ; }", "expect_regex": "Bracket    qty 8 cost 12\\.00\\nLeg        qty 8 cost 48\\.00\\nScrew      qty 32 cost 3\\.20\\nTop        qty 2 cost 80\\.00\\ntotal 143\\.20"}
+  - {"name": "ohms-law-and-wire-sizing.wire-12v", "run": "cd tools/ohms-law-and-wire-sizing && { python3 code/wire.py --watts 120 --volts 12 --length 5 ; }", "expect_regex": "current 10\\.00 A[\\s\\S]*4\\.00 mm2 drop 3\\.50%\\n[\\s\\S]*choose 6 mm2"}
+  - {"name": "pid-step-response.p-only", "run": "cd tools/pid-step-response && { python3 code/pid.py --kp 2 ; }", "expect_regex": "final 0\\.667 sse 0\\.333"}
+  - {"name": "pid-step-response.pi", "run": "cd tools/pid-step-response && { python3 code/pid.py --kp 2 --ki 1 ; }", "expect_regex": "final 1\\.0\\d\\d sse -?0\\.0\\d\\d"}
+  - {"name": "tolerance-stack-up.stack-fixture", "run": "cd tools/tolerance-stack-up && { python3 code/stack.py outcome/fixtures/s.csv --min 0.1 --max 1.0 ; }", "expect_regex": "worst_case gap 0\\.050\\.\\.0\\.950 FAIL\\nrss gap 0\\.231\\.\\.0\\.769 PASS"}
+  - {"name": "unit-converter.psi-kpa", "run": "cd tools/unit-converter && { python3 code/units.py 100 psi kPa ; }", "expect_regex": "100 psi = 689\\.476 kPa"}
+  - {"name": "unit-converter.c-f", "run": "cd tools/unit-converter && { python3 code/units.py 25 C F ; }", "expect_regex": "25 C = 77 F"}
+  - {"name": "unit-converter.in-mm", "run": "cd tools/unit-converter && { python3 code/units.py 1 in mm ; }", "expect_regex": "1 in = 25\\.4 mm"}
+  - {"name": "unit-converter.reject", "run": "cd tools/unit-converter && { python3 code/units.py 1 kg m; test $? -ne 0 && echo rejected ; }", "expect_regex": "rejected"}
+rubric:
+  - "Each tool's result is correct on a file of your own."
