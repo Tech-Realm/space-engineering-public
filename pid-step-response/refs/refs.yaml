@@ -1,0 +1,5 @@
+refs:
+  - url: "https://en.wikipedia.org/wiki/PID_controller"
+    rights: "public documentation, linked not copied"
+  - url: "https://www.ni.com/en/shop/labview/pid-theory-explained.html"
+    rights: "public documentation, linked not copied"

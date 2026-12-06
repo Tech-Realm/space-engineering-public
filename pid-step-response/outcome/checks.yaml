@@ -1,0 +1,7 @@
+checks:
+  - name: p-only
+    run: "python3 code/pid.py --kp 2"
+    expect_regex: "final 0\\.667 sse 0\\.333"
+  - name: pi
+    run: "python3 code/pid.py --kp 2 --ki 1"
+    expect_regex: "final 1\\.0\\d\\d sse -?0\\.0\\d\\d"

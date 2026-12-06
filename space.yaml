@@ -1,0 +1,9 @@
+id: engineering-public
+title: "Engineering (public packs)"
+category: engineering
+category_title: "Engineering & design"
+visibility: public-approved
+owner: waleed
+description: "Public packs from the engineering space: 6 complete public packs."
+license: MIT
+env: []

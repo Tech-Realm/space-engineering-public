@@ -1,0 +1,31 @@
+name: pid-step-response
+version: 1.0.0
+category: engineering
+summary: "simulate a PID controller on a first-order process and report overshoot, settling time and steady-state error"
+needs: {env: [], tools: [python3]}
+tested_with: [claude-opus-4]
+license: MIT
+rights: "Our own code and spec, written from public documentation and standard practice"
+status: tested
+level: L2
+public_candidate: true
+outcome_id: pid-tuning-sim
+outcome: "simulate a PID controller on a first-order process and report overshoot, settling time and steady-state error"
+inputs: "Kp, Ki, Kd, process gain and time constant"
+tools: [python3]
+compute: own
+domain_knowledge: "discrete PID on G(s)=K/(tau s + 1); 2% settling band"
+verification: L2
+evidence: "outcome/results.json (run r_6eb1cc05c2, route python-stdlib, 2026-12-04; 2 checks passed)"
+reliability: "3/3"
+cost: "measured: ~0.13s local compute per run, API $0 (free route python-stdlib)"
+compatibility: "macOS, Linux, Windows; Python 3.9+ stdlib only"
+routes:
+  - id: python-stdlib
+    cost: free
+    run: python3 code/pid.py --help
+    needs: {tools: [python3]}
+    description: "our stdlib script on any machine with Python 3.9+"
+paid_required: false
+own_route: python-stdlib
+authored_by: agent:content

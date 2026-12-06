@@ -1,0 +1,31 @@
+name: beam-deflection
+version: 1.0.0
+category: engineering
+summary: "check a simply supported beam: max bending moment, stress and deflection against span/360"
+needs: {env: [], tools: [python3]}
+tested_with: [claude-opus-4]
+license: MIT
+rights: "Our own code and spec, written from public documentation and standard practice"
+status: tested
+level: L2
+public_candidate: true
+outcome_id: simply-supported-beam-check
+outcome: "check a simply supported beam: max bending moment, stress and deflection against span/360"
+inputs: "span, load (UDL or point), E, I, section modulus"
+tools: [python3]
+compute: own
+domain_knowledge: "UDL: M=wL^2/8, d=5wL^4/(384EI); centre point: M=PL/4, d=PL^3/(48EI); stress = M/S"
+verification: L2
+evidence: "outcome/results.json (run r_bff1532ccb, route python-stdlib, 2026-12-04; 2 checks passed)"
+reliability: "3/3"
+cost: "measured: ~0.11s local compute per run, API $0 (free route python-stdlib)"
+compatibility: "macOS, Linux, Windows; Python 3.9+ stdlib only"
+routes:
+  - id: python-stdlib
+    cost: free
+    run: python3 code/beam.py --help
+    needs: {tools: [python3]}
+    description: "our stdlib script on any machine with Python 3.9+"
+paid_required: false
+own_route: python-stdlib
+authored_by: agent:content

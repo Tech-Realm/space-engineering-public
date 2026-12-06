@@ -1,0 +1,7 @@
+checks:
+  - name: udl
+    run: "python3 code/beam.py --span 4 --udl 5 --E 200e9 --I 8.0e-6 --S 1.0e-4"
+    expect_regex: "M_max 10\\.00 kNm stress 100\\.0 MPa deflection 10\\.42 mm allowable 11\\.11 mm OK"
+  - name: point-fails
+    run: "python3 code/beam.py --span 4 --point 20 --E 200e9 --I 8.0e-6 --S 1.0e-4"
+    expect_regex: "M_max 20\\.00 kNm[\\s\\S]*deflection 16\\.67 mm[\\s\\S]*FAILS"

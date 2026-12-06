@@ -1,0 +1,4 @@
+feature,nominal,tol,dir
+housing,50.0,0.2,1
+part_a,20.0,0.1,-1
+part_b,29.5,0.15,-1

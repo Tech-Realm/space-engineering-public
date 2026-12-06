@@ -1,0 +1,7 @@
+parent,child,qty
+Table,Top,1
+Table,LegSet,1
+Table,Screw,8
+LegSet,Leg,4
+LegSet,Bracket,4
+LegSet,Screw,8

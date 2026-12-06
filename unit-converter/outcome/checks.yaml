@@ -1,0 +1,13 @@
+checks:
+  - name: psi-kpa
+    run: "python3 code/units.py 100 psi kPa"
+    expect_regex: "100 psi = 689\\.476 kPa"
+  - name: c-f
+    run: "python3 code/units.py 25 C F"
+    expect_regex: "25 C = 77 F"
+  - name: in-mm
+    run: "python3 code/units.py 1 in mm"
+    expect_regex: "1 in = 25\\.4 mm"
+  - name: reject
+    run: "python3 code/units.py 1 kg m; test $? -ne 0 && echo rejected"
+    expect_regex: "rejected"
